@@ -7,3 +7,10 @@
 - ssh.service is socket-activated (TriggeredBy: ssh.socket)
 - Fixed: "Connection refused" = nothing listening on host port → rule wasn't saved
 - Bandit: reached level 7
+
+## 2026-12-16 · Phase 0 Day 2
+
+- ed25519 key login working (passphrase protected)
+- Disabled password + root login via sshd_config.d/00-hardening.conf
+- Lesson: 50-cloud-init.conf said "yes"; first value wins, so 00- beats 50-
+- Lesson: sshd -t before restart; a typo would have stopped sshd
