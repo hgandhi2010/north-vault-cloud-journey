@@ -14,6 +14,21 @@ Hands-on lab work toward **Site Reliability and Platform Engineering**, organise
 
 ---
 
+## The journey at a glance
+
+```mermaid
+flowchart LR
+  P0["<b>Phase 0</b><br/>Foundations<br/>Dec 2026 – Jan 2027"]:::now --> P1["<b>Phase 1</b><br/>Cloud + Linux Ops<br/>AWS CLF · SAA"]
+  P1 --> P2["<b>Phase 2</b><br/>DevOps + Automation<br/>Terraform · CKA"]
+  P2 --> P3["<b>Phase 3</b><br/>DevSecOps + Platform<br/>CKS"]
+  P3 --> P4["<b>Phase 4</b><br/>SRE + AI Infra<br/>AWS DevOps Pro"]
+  P4 --> G(["🎯 Senior SRE /<br/>Platform Engineer"]):::goal
+  classDef now fill:#1f6bff,stroke:#0b3ea8,color:#fff
+  classDef goal fill:#22d3ee,stroke:#0e7490,color:#04122f
+```
+
+---
+
 ## Current status
 
 | Area | State |
@@ -32,6 +47,39 @@ Hands-on lab work toward **Site Reliability and Platform Engineering**, organise
 | 2 | Shell scripting, Vim, data wrangling, Git | ⚪ Not started |
 | 3 | Python, OSI and ports, subnetting | ⚪ Not started |
 | 4 | DNS, TLS, HTTP, tcpdump, Phase 1 prep | ⚪ Not started |
+
+```mermaid
+pie showData
+  title Phase 0 tasks (as of 2026-12-28)
+  "Done" : 18
+  "Remaining" : 55
+```
+
+```mermaid
+gantt
+  title Phase 0 · Foundations (Day 1 = Dec 15, Phase 1 starts Feb 1)
+  dateFormat YYYY-MM-DD
+  axisFormat %b %d
+  section Week 1
+  Lab server + SSH            :done,   w1a, 2026-12-15, 2d
+  Shell lecture 1 + exercises :done,   w1b, 2026-12-17, 2d
+  Bandit 0 → 10               :done,   w1c, 2026-12-19, 4d
+  Week 1 review               :active, w1d, 2026-12-23, 2d
+  section Week 2
+  Scripting · Vim · logs · Git :        w2,  2026-12-25, 7d
+  section Week 3
+  Python · OSI · subnetting    :        w3,  2027-01-01, 7d
+  section Week 4
+  DNS · TLS · tcpdump · prep   :        w4,  2027-01-08, 7d
+  section Buffer
+  Catch-up and CELPIP          :        bf,  2027-01-15, 17d
+```
+
+| Track | Progress |
+|---|---|
+| Phase 0 tasks | `████░░░░░░░░░░░░░░░░` 18 / 73 |
+| Lecture 1 exercises | `████████████████████` 11 / 11 |
+| Bandit levels | `██████████` level 10 reached |
 
 ---
 
@@ -70,6 +118,34 @@ Hardening is applied through a drop-in file rather than by editing the vendor co
   PermitRootLogin no
 ```
 
+How sshd resolves the setting, and why the `00-` prefix matters:
+
+```mermaid
+flowchart TD
+  A["sshd starts"] --> B["Reads sshd_config.d/*.conf<br/>in alphabetical order"]
+  B --> C["00-hardening.conf<br/>PasswordAuthentication <b>no</b>"]:::win
+  C --> D["50-cloud-init.conf<br/>PasswordAuthentication yes"]:::lose
+  D --> E["Main sshd_config"]
+  C -. "first value wins" .-> F(["Effective: passwords OFF ✅"]):::win
+  classDef win fill:#dcfce7,stroke:#16a34a,color:#14532d
+  classDef lose fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
+```
+
+And how key authentication works on every login:
+
+```mermaid
+sequenceDiagram
+  participant W as Windows (private key)
+  participant S as northvault-labs (authorized_keys)
+  W->>S: Connect on 127.0.0.1:2222 and offer public key
+  S->>S: Is this key in authorized_keys? (700 / 600 perms)
+  S-->>W: Challenge for this session
+  W->>W: Sign the challenge with the private key (unlocked by passphrase)
+  W->>S: Signature
+  S->>S: Verify with the stored public key
+  S-->>W: Access granted. The private key never leaves Windows
+```
+
 **Verification**
 
 ```bash
@@ -93,6 +169,32 @@ Covered so far through [MIT's Missing Semester](https://missing.csail.mit.edu/20
 | Streams | stdout vs stderr; `>`, `>>`, `<`, `2>/dev/null`; `sudo` with `tee` for root-owned files |
 | Pipelines | `grep`, `sort \| uniq -u`, `strings`, `tr`, `tail` chained with `\|` |
 | System | `systemctl`, `sshd -t` / `-T`, `/sys` as a kernel interface |
+
+```mermaid
+mindmap
+  root((Phase 0<br/>skills))
+    Linux server
+      VirtualBox VM
+      LVM storage
+      systemd services
+    SSH
+      ed25519 keys
+      authorized_keys 600
+      Hardening drop-ins
+    Shell
+      Paths and navigation
+      Permissions rwx
+      Shebang scripts
+      Quoting
+    Streams
+      stdout and stderr
+      Redirection
+      Pipelines
+    Troubleshooting
+      Read the error
+      Prove with evidence
+      Test before restart
+```
 
 Example from the lab, saving one HTTP header from a script's output:
 
