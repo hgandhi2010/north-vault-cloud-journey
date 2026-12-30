@@ -1,7 +1,7 @@
 # Northvault Cloud Journey
 
 ![Phase](https://img.shields.io/badge/phase-0%20%C2%B7%20foundations-1f6bff)
-![Progress](https://img.shields.io/badge/phase%200-day%2012%20of%2043-22d3ee)
+![Progress](https://img.shields.io/badge/phase%200-day%2013%20of%2043-22d3ee)
 ![Bandit](https://img.shields.io/badge/bandit-level%2010-5cc8e0)
 ![Updated](https://img.shields.io/badge/updated-2026--12--30-lightgrey)
 ![Platform](https://img.shields.io/badge/ubuntu-26.04%20LTS-E95420?logo=ubuntu&logoColor=white)
@@ -34,9 +34,9 @@ flowchart LR
 | Area | State |
 |---|---|
 | Phase | 0: Linux foundations (Linux system administration, shell, Git, networking) |
-| Completed | Lab server build · SSH key auth · SSH hardening · MIT Missing Semester lecture 1 (all 11 exercises) · OverTheWire Bandit 0 → 10 · Safe practice lab (snapshots, sandbox clone, lockout-and-rollback drill) · The Linux Command Line ch. 1–4 · Linux Upskill Challenge lesson 2 |
-| In progress | Day 12: navigating the Linux filesystem (lesson 5, filesystem tour, `less`) · Week 1 review · fixing the sandbox hostname (cloud-init) |
-| Up next | Week 2: sudo and apt, Vim, archives, users, groups and permissions |
+| Completed | Lab server build · SSH key auth · SSH hardening · MIT Missing Semester lecture 1 (all 11 exercises) · OverTheWire Bandit 0 → 10 · Safe practice lab (snapshots, sandbox clone, lockout-and-rollback drill) · The Linux Command Line ch. 1–4 · Linux Upskill Challenge lessons 2–5 · Day 12 filesystem tour · Sandbox hostname root-caused and fixed |
+| In progress | Day 13: sudo and apt (finding sudo use in `auth.log`, inspecting and removing a package) · Week 1 review |
+| Up next | Rest of Week 2: Vim, archives, users, groups and permissions |
 | Next milestone | Phase 1, AWS Cloud Practitioner (CLF-C02), starting Feb 2027 |
 
 ### Phase 0 progress
@@ -53,8 +53,8 @@ flowchart LR
 ```mermaid
 pie showData
   title Phase 0 tasks (as of 2026-12-30)
-  "Done" : 25
-  "Remaining" : 120
+  "Done" : 32
+  "Remaining" : 113
 ```
 
 ```mermaid
@@ -68,8 +68,8 @@ gantt
   Bandit 0 → 10               :done,   w1c, 2026-12-21, 7d
   Week 1 review               :active, w1d, 2026-12-29, 1d
   section Week 2
-  Safe lab (snapshots, sandbox) :done,   w2a, 2026-12-30, 1d
-  Filesystem, sudo, Vim, users  :active, w2b, 2026-12-31, 6d
+  Safe lab + filesystem (Day 12) :done,   w2a, 2026-12-30, 1d
+  sudo, apt, Vim, users        :active, w2b, 2026-12-31, 6d
   section Week 3
   Processes · systemd · logs  :        w3,  2027-01-06, 7d
   section Week 4
@@ -82,8 +82,8 @@ gantt
 
 | Track | Progress |
 |---|---|
-| Phase 0 tasks | `███░░░░░░░░░░░░░░░░░` 25 / 145 |
-| Study days completed | `████░░░░░░░░░░░░░░░░` 9 / 41 |
+| Phase 0 tasks | `████░░░░░░░░░░░░░░░░` 32 / 145 |
+| Study days completed | `█████░░░░░░░░░░░░░░░` 10 / 41 |
 | Lecture 1 exercises | `████████████████████` 11 / 11 |
 | Bandit levels | `██████████` level 10 reached |
 
@@ -98,7 +98,7 @@ flowchart LR
   end
   subgraph VBox["VirtualBox · NAT network"]
     VM["northvault-lab (main)<br/>Ubuntu Server 26.04 LTS<br/>sshd :22 · snapshot clean-baseline"]
-    SB["northvault-sandbox (full clone)<br/>new MAC addresses<br/>sshd :22 · snapshot sandbox-baseline"]
+    SB["northvault-sandbox (full clone)<br/>new MAC addresses<br/>sshd :22 · snapshot sandbox-baseline-v2"]
   end
   PS -- "127.0.0.1:2222 → :22<br/>key-only SSH" --> VM
   PS -- "127.0.0.1:2223 → :22<br/>break-fix practice" --> SB
@@ -239,7 +239,8 @@ Example from the lab, saving one HTTP header from a script's output:
 | `./semester: Permission denied` after `chmod o+x` | `o` means others; Linux checks only the owner's permission set when you own the file | `chmod u+x` |
 | Pipeline "worked" but wrote nothing | Ended with `\| cat file`, which ignores piped input | Replaced with `> file`; confirmed by the file's timestamp |
 | Drill: locked out of the sandbox, `Permission denied (publickey)` | `authorized_keys` renamed on purpose; sshd reads only that exact file and passwords are off | Hard power-off, restored `sandbox-baseline`, key login back in minutes |
-| Sandbox hostname reverted after reboot | Most likely cloud-init resetting the hostname at boot | Investigating (`preserve_hostname`); check the machine by port, not just the prompt |
+| Sandbox hostname reverted after reboot | Not cloud-init (`/etc/cloud/cloud-init.disabled` exists). `auth.log` showed the rename was done with `hostname -b`, which changes only the running system, so `/etc/hostname` kept the old name | `hostnamectl set-hostname`, updated `/etc/hosts`, passed a reboot test, took snapshot `sandbox-baseline-v2` |
+| `F10` did nothing in Midnight Commander | The terminal captured the key before mc saw it | `Esc` then `0` sends F10 |
 
 ---
 
