@@ -75,3 +75,21 @@
 - Lesson: a text file is data, not a program; you read it, you don't run it
 - Lesson: Bandit home folders are read-only; only /tmp is writable
 - Lesson: ssh options can go before or after the destination, but options first is the safe habit
+
+## Day 12 · 2026-12-30 · Navigating the Linux filesystem
+
+**Learned**
+- The Linux Command Line ch. 1–4: shell basics, absolute vs relative paths, ls -l fields, wildcards
+- Upskill Challenge lessons 2 and 5: navigation, tab completion, history, less/more, dot files
+- Filesystem tour: /etc config, /var/log logs, /home users, /usr/bin programs,
+  /proc live process and kernel info (size 0, generated on read), /sys kernel's view of hardware
+- Explain-back score: 33/40 (weak spot: going past the definition to a real example)
+
+**Incident: sandbox hostname reverted after reboot**
+- Symptom: sandbox booted as northvault-labs after being renamed on Day 11
+- First theory: cloud-init. Disproved: /etc/cloud/cloud-init.disabled exists, so cloud-init doesn't run
+- Root cause: /etc/hostname still had the old name. auth.log showed Day 11's rename used
+  `hostname -b`, which changes only the running system
+- Fix: set the name persistently with systemd's hostname tool, updated /etc/hosts,
+  passed a reboot test, took snapshot sandbox-baseline-v2
+- Lesson: when evidence contradicts the theory, drop the theory. Logs show what actually ran.
