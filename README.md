@@ -1,9 +1,9 @@
 # Northvault Cloud Journey
 
 ![Phase](https://img.shields.io/badge/phase-0%20%C2%B7%20foundations-1f6bff)
-![Progress](https://img.shields.io/badge/phase%200-day%208%20of%2031-22d3ee)
+![Progress](https://img.shields.io/badge/phase%200-day%2012%20of%2043-22d3ee)
 ![Bandit](https://img.shields.io/badge/bandit-level%2010-5cc8e0)
-![Updated](https://img.shields.io/badge/updated-2026--12--28-lightgrey)
+![Updated](https://img.shields.io/badge/updated-2026--12--30-lightgrey)
 ![Platform](https://img.shields.io/badge/ubuntu-26.04%20LTS-E95420?logo=ubuntu&logoColor=white)
 ![License](https://img.shields.io/badge/license-MIT-lightgrey)
 
@@ -33,51 +33,57 @@ flowchart LR
 
 | Area | State |
 |---|---|
-| Phase | 0: Foundations (Linux, shell, Git, Python, networking) |
-| Completed | Lab server build · SSH key auth · SSH hardening · MIT Missing Semester lecture 1 (all 11 exercises) · OverTheWire Bandit 0 → 10 |
-| In progress | Week 1 review: command recall from memory · Bandit 10 → 11 |
-| Up next | Week 2: shell scripting, Vim, log analysis pipelines, Git |
+| Phase | 0: Linux foundations (Linux system administration, shell, Git, networking) |
+| Completed | Lab server build · SSH key auth · SSH hardening · MIT Missing Semester lecture 1 (all 11 exercises) · OverTheWire Bandit 0 → 10 · Safe practice lab (snapshots, sandbox clone, lockout-and-rollback drill) · The Linux Command Line ch. 1–4 · Linux Upskill Challenge lesson 2 |
+| In progress | Day 12: navigating the Linux filesystem (lesson 5, filesystem tour, `less`) · Week 1 review · fixing the sandbox hostname (cloud-init) |
+| Up next | Week 2: sudo and apt, Vim, archives, users, groups and permissions |
 | Next milestone | Phase 1, AWS Cloud Practitioner (CLF-C02), starting Feb 2027 |
 
 ### Phase 0 progress
 
-| Week | Focus | Status |
-|---|---|---|
-| 1 | Lab server, SSH, shell basics, Bandit 0–10 | 🟢 Nearly done (review pending) |
-| 2 | Shell scripting, Vim, data wrangling, Git | ⚪ Not started |
-| 3 | Python, OSI and ports, subnetting | ⚪ Not started |
-| 4 | DNS, TLS, HTTP, tcpdump, Phase 1 prep | ⚪ Not started |
+| Week | Dates | Focus | Status |
+|---|---|---|---|
+| 1 | Dec 15 – 29 | Lab server, SSH keys and hardening, shell basics, Bandit 0–10 | 🟢 Nearly done (review pending) |
+| 2 | Dec 30 – Jan 5 | Safe lab, filesystem, sudo and apt, Vim, archives, users and permissions | 🟡 In progress (safe lab done) |
+| 3 | Jan 6 – 12 | Processes, systemd, logs, cron, repositories, break-fix drill | ⚪ Not started |
+| 4 | Jan 13 – 19 | Disks and LVM, links and inodes, networking, firewalls, subnetting, DNS and HTTP | ⚪ Not started |
+| 5 | Jan 20 – 26 | Bash scripting, log analysis, a health-check script, Git | ⚪ Not started |
+| 6 | Jan 27 – 31 | Mock troubleshooting interview, Phase 1 prep, exit test | ⚪ Not started |
 
 ```mermaid
 pie showData
-  title Phase 0 tasks (as of 2026-12-28)
-  "Done" : 18
-  "Remaining" : 55
+  title Phase 0 tasks (as of 2026-12-30)
+  "Done" : 25
+  "Remaining" : 120
 ```
 
 ```mermaid
 gantt
-  title Phase 0 · Foundations (Day 1 = Dec 15, Phase 1 starts Feb 1)
+  title Phase 0 · Linux foundations (Day 1 = Dec 15, Phase 1 starts Feb 1)
   dateFormat YYYY-MM-DD
   axisFormat %b %d
   section Week 1
   Lab server + SSH            :done,   w1a, 2026-12-15, 2d
-  Shell lecture 1 + exercises :done,   w1b, 2026-12-17, 2d
-  Bandit 0 → 10               :done,   w1c, 2026-12-19, 4d
-  Week 1 review               :active, w1d, 2026-12-23, 2d
+  Shell lecture 1 + exercises :done,   w1b, 2026-12-17, 4d
+  Bandit 0 → 10               :done,   w1c, 2026-12-21, 7d
+  Week 1 review               :active, w1d, 2026-12-29, 1d
   section Week 2
-  Scripting · Vim · logs · Git :        w2,  2026-12-25, 7d
+  Safe lab (snapshots, sandbox) :done,   w2a, 2026-12-30, 1d
+  Filesystem, sudo, Vim, users  :active, w2b, 2026-12-31, 6d
   section Week 3
-  Python · OSI · subnetting    :        w3,  2027-01-01, 7d
+  Processes · systemd · logs  :        w3,  2027-01-06, 7d
   section Week 4
-  DNS · TLS · tcpdump · prep   :        w4,  2027-01-08, 7d
-  section Buffer
-  Catch-up and CELPIP          :        bf,  2027-01-15, 17d
+  Storage · networking        :        w4,  2027-01-13, 7d
+  section Week 5
+  Bash · text tools · Git     :        w5,  2027-01-20, 7d
+  section Week 6
+  Exit test · Phase 1 prep    :        w6,  2027-01-27, 5d
 ```
 
 | Track | Progress |
 |---|---|
-| Phase 0 tasks | `████░░░░░░░░░░░░░░░░` 18 / 73 |
+| Phase 0 tasks | `███░░░░░░░░░░░░░░░░░` 25 / 145 |
+| Study days completed | `████░░░░░░░░░░░░░░░░` 9 / 41 |
 | Lecture 1 exercises | `████████████████████` 11 / 11 |
 | Bandit levels | `██████████` level 10 reached |
 
@@ -91,9 +97,11 @@ flowchart LR
     PS["PowerShell<br/>OpenSSH client<br/>ed25519 key"]
   end
   subgraph VBox["VirtualBox · NAT network"]
-    VM["northvault-labs<br/>Ubuntu Server 26.04 LTS<br/>sshd :22"]
+    VM["northvault-lab (main)<br/>Ubuntu Server 26.04 LTS<br/>sshd :22 · snapshot clean-baseline"]
+    SB["northvault-sandbox (full clone)<br/>new MAC addresses<br/>sshd :22 · snapshot sandbox-baseline"]
   end
-  PS -- "127.0.0.1:2222 → 10.0.2.15:22<br/>key-only SSH" --> VM
+  PS -- "127.0.0.1:2222 → :22<br/>key-only SSH" --> VM
+  PS -- "127.0.0.1:2223 → :22<br/>break-fix practice" --> SB
 ```
 
 | Component | Spec |
@@ -102,7 +110,8 @@ flowchart LR
 | Guest OS | Ubuntu Server 26.04.1 LTS, minimal install, no GUI |
 | Resources | 2 vCPU · 4 GB RAM · 25 GB VDI (dynamically allocated) |
 | Storage | LVM: `/boot` 2 GB, `/` 11.5 GB, ~11.5 GB unallocated in `ubuntu-vg` for growth |
-| Network | NAT with a host-only bound port forward (`127.0.0.1:2222 → 22`) |
+| Network | NAT with host-only bound port forwards: main `127.0.0.1:2222 → 22`, sandbox `127.0.0.1:2223 → 22` |
+| Recovery | Snapshots before every risky change; the sandbox is a full clone for break-fix drills |
 | Access | SSH public-key authentication only |
 
 ---
@@ -213,6 +222,8 @@ Example from the lab, saving one HTTP header from a script's output:
 | ed25519 keys with a passphrase | Modern default; protects the key if the file is copied |
 | Server clock kept on UTC | Logs line up across systems and regions |
 | Unallocated LVM space left in place | Practice growing `/` online with `lvextend` and `resize2fs` |
+| Separate sandbox VM (full clone, new MACs, own port) | Break things freely without touching the main server; mirrors a staging → production rollout |
+| Snapshot before every risky lab | One-click rollback, the same idea as rolling back a bad deploy |
 
 ---
 
@@ -227,6 +238,8 @@ Example from the lab, saving one HTTP header from a script's output:
 | Lab script missing after a reboot | It lived in `/tmp`, which is cleared at boot | Rebuilt it; real work never goes in `/tmp` |
 | `./semester: Permission denied` after `chmod o+x` | `o` means others; Linux checks only the owner's permission set when you own the file | `chmod u+x` |
 | Pipeline "worked" but wrote nothing | Ended with `\| cat file`, which ignores piped input | Replaced with `> file`; confirmed by the file's timestamp |
+| Drill: locked out of the sandbox, `Permission denied (publickey)` | `authorized_keys` renamed on purpose; sshd reads only that exact file and passwords are off | Hard power-off, restored `sandbox-baseline`, key login back in minutes |
+| Sandbox hostname reverted after reboot | Most likely cloud-init resetting the hostname at boot | Investigating (`preserve_hostname`); check the machine by port, not just the prompt |
 
 ---
 
@@ -234,7 +247,7 @@ Example from the lab, saving one HTTP header from a script's output:
 
 | Phase | Focus | Certification | Exit gate |
 |---|---|---|---|
-| 0 · Jan 2027 | Linux, shell, Git, Python, networking | — | Phase 1 readiness |
+| 0 · Dec 2026 – Jan 2027 | Linux system administration, shell, Git, networking | — | Phase 1 readiness |
 | 1 · Feb–Sep 2027 | Cloud and Linux operations | AWS CLF-C02, SAA-C03 | Cloud Support / NOC interview loop |
 | 2 · Oct 2027–May 2028 | CI/CD, IaC, containers | Terraform Associate, CKA | Junior DevOps / Cloud Engineer loop |
 | 3 · Jun 2028–Jan 2029 | Supply-chain security, platform engineering | CKS | DevSecOps / Platform loop |
