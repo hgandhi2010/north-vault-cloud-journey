@@ -89,7 +89,33 @@
 - Symptom: sandbox booted as northvault-labs after being renamed on Day 11
 - First theory: cloud-init. Disproved: /etc/cloud/cloud-init.disabled exists, so cloud-init doesn't run
 - Root cause: /etc/hostname still had the old name. auth.log showed Day 11's rename used
-  `hostname -b`, which changes only the running system
+  `hostname -b`, which changes only the running system.
 - Fix: set the name persistently with systemd's hostname tool, updated /etc/hosts,
+
+
+## Day 13 · 2026-12-30 (started a day early) · sudo and installing software
+
+**Learned**
+- Upskill Challenge lessons 3 (power trip) and 4 (installing software)
+- Installed Midnight Commander (mc) with apt
+- apt update: refreshes the package lists (the catalogue of available versions);
+  installs nothing
+- apt upgrade: installs newer versions of packages already on the system,
+  based on that catalogue
+- Order matters: upgrade only reads the saved catalogue, so without update first
+  it can miss new versions, including security fixes
+
+**Gotcha**
+- F10 (Quit) didn't work in mc: the terminal grabbed the key first
+- Fix: Esc then 0 sends F10, or type exit on mc's command line
+
+**Confirmed**
+- Sandbox prompt shows northvault-sandbox after a reboot, so the Day 12 hostname fix holds
+
+**Still open**
+- Find my sudo install of mc in /var/log/auth.log
+- Inspect mc with apt, then remove it
+
+
   passed a reboot test, took snapshot sandbox-baseline-v2
 - Lesson: when evidence contradicts the theory, drop the theory. Logs show what actually ran.
