@@ -93,29 +93,42 @@
 - Fix: set the name persistently with systemd's hostname tool, updated /etc/hosts,
 
 
-## Day 13 · 2026-12-30 (started a day early) · sudo and installing software
+## Day 13 (finished) · 2027-01-01 · sudo and installing software
+
+**Done**
+- Found my mc install in auth.log: `sudo: hemin2010 : ... COMMAND=/usr/bin/apt install mc`
+- `apt show mc`: 1,653 kB installed vs 578 kB download (packages are compressed)
+- `sudo apt remove mc`, then `sudo apt autoremove`: 8 packages removed, 8,539 kB freed
+- Proved it's gone: `mc` → "command not found"
 
 **Learned**
-- Upskill Challenge lessons 3 (power trip) and 4 (installing software)
-- Installed Midnight Commander (mc) with apt
-- apt update: refreshes the package lists (the catalogue of available versions);
-  installs nothing
-- apt upgrade: installs newer versions of packages already on the system,
-  based on that catalogue
-- Order matters: upgrade only reads the saved catalogue, so without update first
-  it can miss new versions, including security fixes
+- sudo vs root: least privilege, accountability (the log names the person, not just "root"),
+  and admin power for one command at a time, so a typo can't do as much damage
+- Read-only commands (`apt list`, `apt show`) don't need sudo
+- `apt remove` keeps config files; `apt purge` deletes them too (not your dot files)
+- autoremove clears *every* orphaned package, not just yours. It also removed unzip,
+  which I'll need for archives: install it by name so it's marked manual
+- `./mc` and `sh mc` look in the current folder; a bare `mc` searches the PATH
 
-**Gotcha**
-- F10 (Quit) didn't work in mc: the terminal grabbed the key first
-- Fix: Esc then 0 sends F10, or type exit on mc's command line
+## Day 14 · 2027-01-01 · Vim
 
-**Confirmed**
-- Sandbox prompt shows northvault-sandbox after a reboot, so the Day 12 hostname fix holds
+**Done**
+- Upskill Challenge lesson 6, vimtutor lessons 1–4, edited a copy of /etc/services
+- Saved, reopened to check; changed again, quit with :q!, reopened to confirm it was gone
 
-**Still open**
-- Find my sudo install of mc in /var/log/auth.log
-- Inspect mc with apt, then remove it
+**Learned**
+- Modes: normal (commands), insert (typing), command line (:). Check the bottom line
+  for -- INSERT --. Esc Esc always gets you back to normal mode
+- Grammar: [count] [operator] [motion], e.g. 33dd, dw, 3dw, d$, cw
+- Move with h j k l, gg and G; search with / and n; undo with u
+- :w saves, :wq saves and quits, :q! quits without saving
+- The bottom-right corner shows a command as you type it, and clears when it runs
 
+**Mistakes**
+- Typed 33dd in insert mode, so it went into the file as text
+- Typed vimulator instead of vimtutor: check spelling first, use Tab completion
 
-  passed a reboot test, took snapshot sandbox-baseline-v2
-- Lesson: when evidence contradicts the theory, drop the theory. Logs show what actually ran.
+**Next**
+- Practise d$ and r (skipped in vimtutor)
+- Vim only, no nano, from now on
+- Day 10 review is still open
