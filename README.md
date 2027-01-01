@@ -1,9 +1,9 @@
 # Northvault Cloud Journey
 
 ![Phase](https://img.shields.io/badge/phase-0%20%C2%B7%20foundations-1f6bff)
-![Progress](https://img.shields.io/badge/phase%200-day%2013%20of%2043-22d3ee)
+![Progress](https://img.shields.io/badge/phase%200-day%2014%20of%2043-22d3ee)
 ![Bandit](https://img.shields.io/badge/bandit-level%2010-5cc8e0)
-![Updated](https://img.shields.io/badge/updated-2026--12--30-lightgrey)
+![Updated](https://img.shields.io/badge/updated-2027--01--01-lightgrey)
 ![Platform](https://img.shields.io/badge/ubuntu-26.04%20LTS-E95420?logo=ubuntu&logoColor=white)
 ![License](https://img.shields.io/badge/license-MIT-lightgrey)
 
@@ -34,17 +34,17 @@ flowchart LR
 | Area | State |
 |---|---|
 | Phase | 0: Linux foundations (Linux system administration, shell, Git, networking) |
-| Completed | Lab server build · SSH key auth · SSH hardening · MIT Missing Semester lecture 1 (all 11 exercises) · OverTheWire Bandit 0 → 10 · Safe practice lab (snapshots, sandbox clone, lockout-and-rollback drill) · The Linux Command Line ch. 1–4 · Linux Upskill Challenge lessons 2–5 · Day 12 filesystem tour · Sandbox hostname root-caused and fixed |
-| In progress | Day 13: sudo and apt (finding sudo use in `auth.log`, inspecting and removing a package) · Week 1 review |
-| Up next | Rest of Week 2: Vim, archives, users, groups and permissions |
+| Completed | Lab server build · SSH key auth · SSH hardening · MIT Missing Semester lecture 1 (all 11 exercises) · OverTheWire Bandit 0 → 10 · Safe practice lab (snapshots, sandbox clone, lockout-and-rollback drill) · The Linux Command Line ch. 1–4 · Linux Upskill Challenge lessons 2–5 · Day 12 filesystem tour · Sandbox hostname root-caused and fixed · Week 1 review · sudo and apt (install, inspect, remove, autoremove) · Vim (lesson 6, vimtutor 1–4) |
+| In progress | Week 2: Vim practice (Vim only from now on) · Bandit 10 → 11 |
+| Up next | Rest of Week 2: archives, users, groups and permissions |
 | Next milestone | Phase 1, AWS Cloud Practitioner (CLF-C02), starting Feb 2027 |
 
 ### Phase 0 progress
 
 | Week | Dates | Focus | Status |
 |---|---|---|---|
-| 1 | Dec 15 – 29 | Lab server, SSH keys and hardening, shell basics, Bandit 0–10 | 🟢 Nearly done (review pending) |
-| 2 | Dec 30 – Jan 5 | Safe lab, filesystem, sudo and apt, Vim, archives, users and permissions | 🟡 In progress (safe lab done) |
+| 1 | Dec 15 – 29 | Lab server, SSH keys and hardening, shell basics, Bandit 0–10 | 🟢 Done |
+| 2 | Dec 30 – Jan 5 | Safe lab, filesystem, sudo and apt, Vim, archives, users and permissions | 🟡 In progress (safe lab, filesystem, sudo/apt, Vim done) |
 | 3 | Jan 6 – 12 | Processes, systemd, logs, cron, repositories, break-fix drill | ⚪ Not started |
 | 4 | Jan 13 – 19 | Disks and LVM, links and inodes, networking, firewalls, subnetting, DNS and HTTP | ⚪ Not started |
 | 5 | Jan 20 – 26 | Bash scripting, log analysis, a health-check script, Git | ⚪ Not started |
@@ -52,9 +52,9 @@ flowchart LR
 
 ```mermaid
 pie showData
-  title Phase 0 tasks (as of 2026-12-30)
-  "Done" : 32
-  "Remaining" : 113
+  title Phase 0 tasks (as of 2027-01-01)
+  "Done" : 43
+  "Remaining" : 102
 ```
 
 ```mermaid
@@ -66,10 +66,11 @@ gantt
   Lab server + SSH            :done,   w1a, 2026-12-15, 2d
   Shell lecture 1 + exercises :done,   w1b, 2026-12-17, 4d
   Bandit 0 → 10               :done,   w1c, 2026-12-21, 7d
-  Week 1 review               :active, w1d, 2026-12-29, 1d
+  Week 1 review               :done,   w1d, 2026-12-29, 1d
   section Week 2
   Safe lab + filesystem (Day 12) :done,   w2a, 2026-12-30, 1d
-  sudo, apt, Vim, users        :active, w2b, 2026-12-31, 6d
+  sudo, apt, Vim (Days 13–14)  :done,   w2b, 2026-12-31, 2d
+  Archives, users, permissions :active, w2c, 2027-01-02, 4d
   section Week 3
   Processes · systemd · logs  :        w3,  2027-01-06, 7d
   section Week 4
@@ -82,8 +83,8 @@ gantt
 
 | Track | Progress |
 |---|---|
-| Phase 0 tasks | `████░░░░░░░░░░░░░░░░` 32 / 145 |
-| Study days completed | `█████░░░░░░░░░░░░░░░` 10 / 41 |
+| Phase 0 tasks | `██████░░░░░░░░░░░░░░` 43 / 145 |
+| Study days completed | `██████░░░░░░░░░░░░░░` 13 / 41 |
 | Lecture 1 exercises | `████████████████████` 11 / 11 |
 | Bandit levels | `██████████` level 10 reached |
 
@@ -224,6 +225,8 @@ Example from the lab, saving one HTTP header from a script's output:
 | Unallocated LVM space left in place | Practice growing `/` online with `lvextend` and `resize2fs` |
 | Separate sandbox VM (full clone, new MACs, own port) | Break things freely without touching the main server; mirrors a staging → production rollout |
 | Snapshot before every risky lab | One-click rollback, the same idea as rolling back a bad deploy |
+| Admin work through `sudo`, never a root login | Every command is logged under my own name, and root power lasts for one command only |
+| Vim as the only editor | vi is on nearly every Linux server; an incident is the wrong time to learn it |
 
 ---
 
@@ -241,6 +244,8 @@ Example from the lab, saving one HTTP header from a script's output:
 | Drill: locked out of the sandbox, `Permission denied (publickey)` | `authorized_keys` renamed on purpose; sshd reads only that exact file and passwords are off | Hard power-off, restored `sandbox-baseline`, key login back in minutes |
 | Sandbox hostname reverted after reboot | Not cloud-init (`/etc/cloud/cloud-init.disabled` exists). `auth.log` showed the rename was done with `hostname -b`, which changes only the running system, so `/etc/hostname` kept the old name | `hostnamectl set-hostname`, updated `/etc/hosts`, passed a reboot test, took snapshot `sandbox-baseline-v2` |
 | `F10` did nothing in Midnight Commander | The terminal captured the key before mc saw it | `Esc` then `0` sends F10 |
+| `apt autoremove` also removed `unzip` and firmware-tool libraries | autoremove deletes *every* automatically installed package nothing depends on, not just the one you removed | Read the list before answering Y; install tools you rely on by name so they are marked manual |
+| `33dd` typed into the file as text in Vim | Still in insert mode | `Esc Esc` to normal mode, `u` to undo; check the bottom line for `-- INSERT --` |
 
 ---
 
